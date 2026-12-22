@@ -23,6 +23,7 @@
  *    goal runs on.
  */
 
+import { randomUUID } from "node:crypto";
 import { createInterface } from "node:readline/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -95,7 +96,7 @@ function resolveAgainstLive(requirements: Requirement[]): CapabilityResolution {
 }
 
 function newId(prefix: string): string {
-  return prefix + "-" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36);
+  return prefix + "-" + randomUUID().slice(0, 8) + Date.now().toString(36);
 }
 
 /**
