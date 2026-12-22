@@ -8,6 +8,7 @@
  */
 
 import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -99,7 +100,7 @@ function loadRequirements(file: string): Array<{ kind: string; name: string }> {
 }
 
 function newId(): string {
-  return "ses_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  return "ses_" + randomUUID().slice(0, 8) + Date.now().toString(36);
 }
 
 async function cmdRun(argv: string[]): Promise<number> {
